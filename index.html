@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zigzag.culture</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #0f1117;
+            color: #f3f4f6;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 18px;
+        }
+
+        main {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(1.75);
+            filter: invert(1);
+            mix-blend-mode: lighten;
+            display: block;
+        }
+
+        h1 { margin: 0; font-size: 28px; letter-spacing: -0.5px; }
+        .lema { margin: 4px 0 18px; font-size: 14px; font-style: italic; color: #c9ced8; }
+        .intro { margin: 0 0 22px; font-size: 15px; color: #e5e7eb; }
+
+        .links { display: flex; flex-direction: column; gap: 12px; }
+
+        .boton {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            text-align: left;
+            background-color: #ffffff;
+            color: #0f1117;
+        }
+
+        .boton:active { filter: brightness(0.92); }
+        .boton:focus-visible, .alias-boton:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+        .boton svg { width: 28px; height: 28px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .boton strong { display: block; font-size: 17px; }
+        .boton span { display: block; font-size: 13px; opacity: 0.9; }
+
+        .pago { margin-top: 28px; font-size: 14px; color: #c9ced8; }
+        .alias-boton {
+            display: inline-block;
+            margin: 6px 0;
+            padding: 6px 12px;
+            border: 1px dashed #6b7280;
+            border-radius: 8px;
+            background: none;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .copiado { min-height: 1.3em; margin: 0; font-size: 13px; color: #86efac; }
+    </style>
+</head>
+<body>
+<main>
+    <div class="logo">
+        <img src="logo.png" alt="Logo zigzag.culture">
+    </div>
+    <h1>zigzag.culture</h1>
+    <p class="lema">your outfit says it all</p>
+    <p class="intro">Escaneá y conectá con la tienda</p>
+
+    <nav class="links">
+        <a class="boton" href="https://wa.me/543454331463" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            <div><strong>WhatsApp</strong><span>Escribinos para pedidos y consultas</span></div>
+        </a>
+
+        <!-- PENDIENTE: reemplazá TU_LINK_DE_MERCADO_PAGO por el link real -->
+        <a class="boton" href="TU_LINK_DE_MERCADO_PAGO" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <div><strong>Pagar con Mercado Pago</strong><span>Pagá desde tu celular de forma rápida</span></div>
+        </a>
+
+        <a class="boton" href="https://www.instagram.com/zigzag.culture/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5"/></svg>
+            <div><strong>Instagram</strong><span>Mirá fotos, novedades y promos</span></div>
+        </a>
+
+        <a class="boton" href="" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+            <div><strong>Dejanos tu reseña</strong><span>Tu opinión nos ayuda a crecer</span></div>
+        </a>
+    </nav>
+
+    <section class="pago">
+        <div>Alias de Mercado Pago</div>
+        <button type="button" class="alias-boton" id="alias">zigzag.culture.mp</button>
+        <p class="copiado" id="copiado" role="status"></p>
+    </section>
+</main>
+
+<script>
+    const alias = document.getElementById("alias");
+    const aviso = document.getElementById("copiado");
+
+    // El alias se lee del propio botón: lo que se ve es lo que se copia
+    alias.setAttribute("aria-label", "Copiar alias " + alias.textContent);
+
+    alias.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(alias.textContent.trim());
+            aviso.textContent = "Alias copiado";
+        } catch (error) {
+            aviso.textContent = "No se pudo copiar. Mantené apretado el alias para copiarlo.";
+        }
+    });
+</script>
+</body>
+</html>
