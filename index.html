@@ -90,7 +90,6 @@
             transform: translateY(-2px);
         }
 
-        /* Destello que cruza el botón */
         .boton::after {
             content: "";
             position: absolute;
@@ -121,7 +120,6 @@
         }
         .copiado { min-height: 1.3em; margin: 0; font-size: 13px; color: #86efac; }
 
-        /* Animaciones: solo si la persona no las desactivó en su dispositivo */
         @media (prefers-reduced-motion: no-preference) {
             @keyframes entrar {
                 from { opacity: 0; transform: translateY(16px); }
@@ -142,7 +140,9 @@
             .boton:nth-child(2) { animation-delay: 0.45s; }
             .boton:nth-child(3) { animation-delay: 0.55s; }
             .boton:nth-child(4) { animation-delay: 0.65s; }
-            .pago { animation-delay: 0.8s; }
+            .boton:nth-child(5) { animation-delay: 0.75s; }
+            .boton:nth-child(5)::after { animation-delay: 2.4s; }
+            .pago { animation-delay: 0.9s; }
 
             .boton::after { animation: destello 5s ease-in-out infinite; }
             .boton:nth-child(2)::after { animation-delay: 0.6s; }
@@ -194,7 +194,7 @@
             <div><strong>Dejanos tu reseña</strong><span>Tu opinión nos ayuda a crecer</span></div>
         </a>
 
-        <a class="boton" href="https://open.spotify.com/playlist/5wkGebMF1SQZYMZr4FOT4c?si=ff65f78217da425d" target="_blank" rel="noopener">
+        <a class="boton" href="https://open.spotify.com/playlist/5wkGebMF1SQZYMZr4FOT4c?si=ff65f78217da425d" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
             <div><strong>Playlist oficial</strong><span>Escuchá lo que suena en zigzag</span></div>
         </a>
@@ -212,7 +212,6 @@
     const alias = document.getElementById("alias");
     const aviso = document.getElementById("copiado");
 
-    // El alias se lee del propio botón: lo que se ve es lo que se copia
     alias.setAttribute("aria-label", "Copiar alias " + alias.textContent);
 
     alias.addEventListener("click", async () => {
